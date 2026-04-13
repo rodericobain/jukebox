@@ -1,0 +1,24 @@
+{
+  "name": "wurlitzer-spotify-jukebox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium iPad-first Spotify Jukebox PWA with MCP-ready architecture.",
+  "packageManager": "pnpm@10.11.0",
+  "scripts": {
+    "dev": "concurrently -n web,server \"corepack pnpm --filter @jukebox/web dev\" \"corepack pnpm --filter @jukebox/server dev\"",
+    "dev:web": "corepack pnpm --filter @jukebox/web dev",
+    "dev:server": "corepack pnpm --filter @jukebox/server dev",
+    "dev:mcp": "corepack pnpm --filter @jukebox/mcp-spotify-adapter dev",
+    "test:e2e": "corepack pnpm --filter @jukebox/web test:e2e",
+    "smoke:api": "./scripts/api-smoke.sh",
+    "smoke:mcp": "corepack pnpm --filter @jukebox/mcp-spotify-adapter smoke",
+    "build": "corepack pnpm -r build",
+    "lint": "corepack pnpm -r lint",
+    "typecheck": "corepack pnpm -r typecheck",
+    "format": "corepack pnpm -r format"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.8.3"
+  }
+}
